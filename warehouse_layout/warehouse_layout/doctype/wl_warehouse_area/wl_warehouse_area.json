@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:area_id",
+ "creation": "2026-04-07 14:06:55.877895",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site",
+  "area_type",
+  "area_code",
+  "area_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Site",
+   "options": "WL Site",
+   "reqd": 1
+  },
+  {
+   "fieldname": "area_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Area Type",
+   "options": "DISPLAY\nBACKSTORE\nWH",
+   "reqd": 1
+  },
+  {
+   "fieldname": "area_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Area Code",
+   "options": "\nDISP\nBACK",
+   "reqd": 1
+  },
+  {
+   "fieldname": "area_id",
+   "fieldtype": "Data",
+   "label": "Area ID",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-08 12:00:58.257119",
+ "modified_by": "Administrator",
+ "module": "Warehouse Layout",
+ "name": "WL Warehouse Area",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

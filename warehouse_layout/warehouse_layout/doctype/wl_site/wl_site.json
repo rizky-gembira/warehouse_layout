@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:site_id",
+ "creation": "2026-04-07 14:06:50.712554",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site_type",
+  "city_code",
+  "site_code",
+  "site_name",
+  "site_id",
+  "erpnext_warehouse"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Type",
+   "options": "ST\nDC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "city_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "City Code",
+   "options": "\nGTLO\nMNDO\nSRBY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Code",
+   "options": "\nDCGTLO\nDCMNDO\nDCSRBY\nGHLB\nGGRO\nGRIA\nGHTM\nGHLI\nGHDS\nGHIP\nGHMA\nGHTI\nGHPD\nGHKR\nGHTU\nGHSR\nGHGI\nGHAN\nGHPE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Site Name",
+   "options": "\nDCGTLO\nDCMNDO\nDCSRBY\nGHLB\nGGRO\nGRIA\nGHTM\nGHLI\nGHDS\nGHIP\nGHMA\nGHTI\nGHPD\nGHKR\nGHTU\nGHSR\nGHGI\nGHAN\nGHPE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "site_id",
+   "fieldtype": "Data",
+   "label": "Site ID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "erpnext_warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ERPNext Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-08 11:57:29.277302",
+ "modified_by": "Administrator",
+ "module": "Warehouse Layout",
+ "name": "WL Site",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

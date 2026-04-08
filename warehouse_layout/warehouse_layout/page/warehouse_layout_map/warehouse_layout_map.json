@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "creation": "2026-04-08 00:04:11.383673",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-04-08 00:04:11.383673",
+ "modified_by": "Administrator",
+ "module": "Warehouse Layout",
+ "name": "warehouse-layout-map",
+ "owner": "Administrator",
+ "page_name": "warehouse-layout-map",
+ "roles": [
+    { "role": "System Manager" }
+  ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0
+}

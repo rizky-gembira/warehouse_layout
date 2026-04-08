@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:rack_id",
+ "creation": "2026-04-07 14:07:10.838092",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "aisle",
+  "side",
+  "rack_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "aisle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Aisle",
+   "options": "WL Aisle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "side",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Side",
+   "options": "R\nL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rack_id",
+   "fieldtype": "Data",
+   "label": "Rack ID",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-07 14:08:02.417954",
+ "modified_by": "Administrator",
+ "module": "Warehouse Layout",
+ "name": "WL Rack",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

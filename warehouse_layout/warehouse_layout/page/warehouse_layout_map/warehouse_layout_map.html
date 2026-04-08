@@ -1,0 +1,70 @@
+<div class="wl-map-page">
+  <div class="wl-toolbar">
+    <div class="wl-toolbar-group">
+      <label>Site</label>
+      <select id="wl-site-sel"><option value="">-- Pilih Site --</option></select>
+    </div>
+    <div class="wl-toolbar-group">
+      <label>Floor</label>
+      <select id="wl-floor-sel" disabled><option value="">-- Pilih Floor --</option></select>
+    </div>
+    <div class="wl-toolbar-group">
+      <label>Aisle</label>
+      <select id="wl-aisle-sel" disabled><option value="">Semua Aisle</option></select>
+    </div>
+    <div class="wl-toolbar-group">
+      <label>Status</label>
+      <select id="wl-status-sel">
+        <option value="">Semua</option>
+        <option value="empty">Kosong</option>
+        <option value="low">Low &lt;50%</option>
+        <option value="mid">Medium 50-80%</option>
+        <option value="high">High &gt;80%</option>
+        <option value="full">Full 100%</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-sm" id="wl-load-btn">Tampilkan</button>
+  </div>
+
+  <div class="wl-stats" id="wl-stats" style="display:none">
+    <div class="wl-stat-card">
+      <div class="wl-stat-label">Total Bin</div>
+      <div class="wl-stat-value" id="stat-total">0</div>
+    </div>
+    <div class="wl-stat-card">
+      <div class="wl-stat-label">Bin Terisi</div>
+      <div class="wl-stat-value wl-green" id="stat-filled">0</div>
+    </div>
+    <div class="wl-stat-card">
+      <div class="wl-stat-label">Bin Kosong</div>
+      <div class="wl-stat-value wl-amber" id="stat-empty">0</div>
+    </div>
+    <div class="wl-stat-card">
+      <div class="wl-stat-label">Avg Fill Rate</div>
+      <div class="wl-stat-value" id="stat-fill-rate">0%</div>
+    </div>
+  </div>
+
+  <div class="wl-legend" id="wl-legend" style="display:none">
+    <div class="wl-legend-item"><span class="wl-dot wl-dot-empty"></span>Kosong</div>
+    <div class="wl-legend-item"><span class="wl-dot wl-dot-low"></span>Low &lt;50%</div>
+    <div class="wl-legend-item"><span class="wl-dot wl-dot-mid"></span>Medium 50–80%</div>
+    <div class="wl-legend-item"><span class="wl-dot wl-dot-high"></span>High &gt;80%</div>
+    <div class="wl-legend-item"><span class="wl-dot wl-dot-full"></span>Full 100%</div>
+  </div>
+
+  <div id="wl-map-container"></div>
+  <div id="wl-empty-state" class="wl-empty-state" style="display:none">
+    Pilih Site dan Floor lalu klik Tampilkan.
+  </div>
+
+  <div id="wl-tooltip" class="wl-tooltip" style="display:none">
+    <div class="wl-tt-title" id="wl-tt-binid"></div>
+    <div class="wl-tt-row"><span>Item</span><span id="wl-tt-item"></span></div>
+    <div class="wl-tt-row"><span>Qty / Max Qty</span><span id="wl-tt-qty"></span></div>
+    <div class="wl-tt-row"><span>Fill Rate</span><span id="wl-tt-fill"></span></div>
+    <div class="wl-tt-row"><span>Warehouse</span><span id="wl-tt-wh"></span></div>
+    <div class="wl-fill-bar"><div class="wl-fill-bar-inner" id="wl-tt-bar"></div></div>
+    <div class="wl-tt-hint">Klik untuk buka detail</div>
+  </div>
+</div>
