@@ -288,6 +288,57 @@ function render_shelf_cell(sh) {
 }
 
 
+// function show_sync_dialog(page) {
+//     let d = new frappe.ui.Dialog({
+//         title: __('Sync Display Stock'),
+//         fields: [
+//             {
+//                 fieldname: 'floor',
+//                 fieldtype: 'Link',
+//                 label: __('Floor'),
+//                 options: 'WL Floor',
+//                 reqd: 1
+//             },
+//             {
+//                 fieldname: 'posting_date',
+//                 fieldtype: 'Date',
+//                 label: __('Tanggal'),
+//                 default: frappe.datetime.get_today(),
+//                 reqd: 1
+//             }
+//         ],
+//         primary_action_label: __('Sync'),
+//         primary_action(values) {
+//             d.hide();
+
+//             frappe.call({
+//                 method: 'warehouse_layout.api.stock_sync.sync_display_stock',
+//                 args: {
+//                     floor_id: values.floor,
+//                     posting_date: values.posting_date   // 🔥 kita upgrade backend nanti
+//                 },
+//                 freeze: true,
+//                 freeze_message: __('Syncing display stock...'),
+
+//                 callback(r) {
+//                     if (r.message && r.message.success) {
+//                         frappe.msgprint({
+//                             title: __('Sync Complete'),
+//                             message: `
+//                                 Bin Updated: <b>${r.message.updated_bins}</b><br>
+//                                 Items Processed: <b>${r.message.items_processed}</b>
+//                             `,
+//                             indicator: 'green'
+//                         });
+//                     }
+//                 }
+//             });
+//         }
+//     });
+
+//     d.show();
+// }
+
 function show_sync_dialog(page) {
     let d = new frappe.ui.Dialog({
         title: __('Sync Display Stock'),
@@ -321,12 +372,44 @@ function show_sync_dialog(page) {
                 freeze_message: __('Syncing display stock...'),
 
                 callback(r) {
-                    if (r.message && r.message.success) {
+                    if (r.message.updated_bin_list.length) {
+                        let list_html = r.message.updated_bin_list.map(b => {
+                            let status_color = {
+                                "EMPTY": "red",
+                                "LOW": "orange",
+                                "MEDIUM": "#EF9F27",
+                                "HIGH": "#3B6D11",
+                                "FULL": "#1F4E79"
+                            };
+
+                            return `
+                                <div style="margin-bottom:4px;">
+                                    • <b>${b.bin_id}</b> 
+                                    (${b.old_qty} → ${b.new_qty})
+                                    <span style="
+                                        color:white;
+                                        background:${status_color[b.status]};
+                                        padding:2px 6px;
+                                        border-radius:4px;
+                                        font-size:10px;
+                                        margin-left:6px;
+                                    ">
+                                        ${b.status}
+                                    </span>
+                                </div>
+                            `;
+                        }).join('');
+
                         frappe.msgprint({
                             title: __('Sync Complete'),
                             message: `
-                                ✅ Bin Updated: <b>${r.message.updated_bins}</b><br>
-                                📦 Items Processed: <b>${r.message.items_processed}</b>
+                                Bin Updated: <b>${r.message.updated_bins}</b><br>
+                                Items Processed: <b>${r.message.items_processed}</b><br><br>
+
+                                <b>Perubahan Bin:</b><br>
+                                <div style="max-height:250px; overflow:auto;">
+                                    ${list_html}
+                                </div>
                             `,
                             indicator: 'green'
                         });
